@@ -2,7 +2,7 @@
 title: "DropIt"
 path: "dropit"
 language: "es"
-summary: "Una aplicación local-first para reducir el consumo de tabaco paso a paso, con planes diarios, seguimiento y estadísticas."
+summary: "Una aplicación local-first de código abierto para reducir el consumo de tabaco paso a paso, con planes diarios, seguimiento y estadísticas."
 date: "2026"
 stack: ["Flutter", "Dart", "Drift", "Riverpod", "SQLite"]
 order: 1

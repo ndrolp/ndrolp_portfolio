@@ -2,7 +2,7 @@
 title: "DropIt"
 path: "dropit"
 language: "en"
-summary: "A local-first app for reducing tobacco use step by step, with daily plans, tracking, and insights."
+summary: "An open source, local-first app for reducing tobacco use step by step, with daily plans, tracking, and insights."
 date: "2026"
 stack: ["Flutter", "Dart", "Drift", "Riverpod", "SQLite"]
 order: 1
