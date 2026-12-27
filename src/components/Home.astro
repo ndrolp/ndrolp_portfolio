@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectList from './ProjectList.astro';
+import experiences from '../data/experience.json';
+import profile from '../data/profile.json';
+import { cvPath, home, homePath, type Lang } from '../i18n/home';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const projects = (await getCollection('projects', ({ data }) => data.language === lang && data.featured)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base
+	lang={lang}
+	title={`${profile.name} — ${profile.role}`}
+	description={t.description}
+	alternates={{ es: homePath('es'), en: homePath('en') }}
+>
+	<main>
+		<section class="hero" id="top">
+			<nav aria-label={t.navLabel}>
+				<a class="wordmark" href="#top" aria-label={profile.name}>AL<span>.</span></a>
+				<div class="nav-links">
+					<a href="#projects">{t.nav.projects}</a>
+					<a href="#experience">{t.nav.experience}</a>
+					<a href="#stack">{t.nav.stack}</a>
+					<a href="#contact">{t.nav.contact}</a>
+					<a class="language-toggle" href={homePath(other)} hreflang={other} lang={other} aria-label={t.switchLabel}>{other.toUpperCase()}</a>
+				</div>
+			</nav>
+
+			<div class="hero-content">
+				<div class="hero-copy">
+					<p class="eyebrow"><span></span>{t.availability}</p>
+					<h1>{t.title} <em>{t.titleEmphasis}</em></h1>
+					<div class="hero-bottom">
+						<div>
+							<p class="intro">{t.intro}</p>
+							<div class="action-links">
+								<a class="primary-action" href={cvPath(lang)} download>{t.cv} ↓</a>
+								<a href={profile.linkedin}>LinkedIn ↗</a>
+								<a href={profile.github}>GitHub ↗</a>
+							</div>
+						</div>
+						<a class="round-link" href="#projects">
+							<span>{t.cta}</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" /></svg>
+						</a>
+					</div>
+				</div>
+				<div class="hero-terminal" aria-hidden="true">
+					<div class="terminal-bar"><span></span><span></span><span></span><p>alejandro.ts</p></div>
+					<pre><code><i>const</i> developer = &#123;
+  name: <b>'Alejandro'</b>,
+  focus: [<b>'web'</b>, <b>'mobile'</b>],
+  status: <strong>'available'</strong>
+&#125;;</code></pre>
+					<div class="terminal-status"><span>● {t.status}</span><span>{lang.toUpperCase()}</span></div>
+				</div>
+			</div>
+
+			<div class="hero-footer">
+				<span>{profile.role}</span>
+				<span>{profile[lang].location}</span>
+			</div>
+		</section>
+
+		<section class="projects section-padding" id="projects">
+			<div class="section-heading">
+				<p class="section-label">{t.projects.label}</p>
+				<h2>{t.projects.title}<br /><em>{t.projects.emphasis}</em></h2>
+			</div>
+			<ProjectList projects={projects} lang={lang} heading="h3" />
+		</section>
+
+		<section class="experience section-padding" id="experience">
+			<div class="section-heading">
+				<p class="section-label">{t.experience.label}</p>
+				<h2>{t.experience.title}<br /><em>{t.experience.emphasis}</em></h2>
+			</div>
+			<div class="experience-list">
+				{experiences.map((experience, index) => (
+					<article class="experience-item">
+						<div class="experience-number">0{index + 1}</div>
+						<div class="experience-main">
+							<p class="period">{experience[lang].period}</p>
+							<h3>{experience.company}</h3>
+							<p class="role">{experience[lang].role} <span>·</span> {experience[lang].location}</p>
+							<ul>
+								{experience[lang].items.map((item) => <li>{item}</li>)}
+							</ul>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="skills" id="stack">
+			<div class="skills-intro">
+				<p class="section-label">{t.stack.label}</p>
+				<h2>{t.stack.title}<br /><em>{t.stack.emphasis}</em> {t.stack.suffix}</h2>
+			</div>
+			<div class="skill-groups">
+				{profile.skills.map((group) => (
+					<div class="skill-group">
+						<h3>{group[lang]}</h3>
+						<div class="skill-cloud">{group.items.map((skill) => <span>{skill}</span>)}</div>
+					</div>
+				))}
+				<div class="skill-group">
+					<h3>{t.stack.languages}</h3>
+					<div class="skill-cloud">{profile[lang].languages.map(([name, level]) => <span>{name} · {level}</span>)}</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="contact" id="contact">
+			<p class="section-label">{t.contact.label}</p>
+			<h2>{t.contact.title}<br /><em>{t.contact.emphasis}</em></h2>
+			<a class="email-link" href={`mailto:${profile.email}`}>{profile.email} <span>↗</span></a>
+			<div class="action-links">
+				<a class="primary-action" href={cvPath(lang)} download>{t.cv} ↓</a>
+				<a href={profile.linkedin}>LinkedIn ↗</a>
+				<a href={profile.github}>GitHub ↗</a>
+			</div>
+		</section>
+	</main>
+	<footer>
+		<span>© {new Date().getFullYear()} {profile.name}</span>
+		<a href={`${profile.github}/ndrolp_portfolio`}>{t.source}</a>
+		<a href="#top">{t.top}</a>
+	</footer>
+</Base>

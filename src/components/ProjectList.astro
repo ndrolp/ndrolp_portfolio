@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/home';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+	lang: Lang;
+	heading?: 'h2' | 'h3';
+}
+
+const { projects, lang, heading: Heading = 'h2' } = Astro.props;
+const copy = lang === 'es' ? { read: 'Ver proyecto', privacy: 'Privacidad' } : { read: 'View project', privacy: 'Privacy' };
+---
+
+<div class="project-list">
+	{projects.map(({ data }, index) => (
+		<article class="project-card">
+			<p class="project-number">0{index + 1}</p>
+			<div>
+				<p class="project-year">{data.date}</p>
+				<Heading class="project-title">{data.title}</Heading>
+				<p class="project-summary">{data.summary}</p>
+				<ul class="project-stack">
+					{data.stack.map((technology) => <li>{technology}</li>)}
+				</ul>
+			</div>
+			<div class="project-links">
+				<a class="project-link" href={`/projects/${lang}/${data.path}/`} aria-label={`${copy.read}: ${data.title}`}>{copy.read} <span>→</span></a>
+				{data.links.map((link) => <a class="project-link secondary-link" href={link.url}>{link.label} <span>↗</span></a>)}
+				{data.privacyPolicy && <a class="project-link secondary-link" href={`/privacy/${data.path}/${lang}/`}>{copy.privacy} <span>→</span></a>}
+			</div>
+		</article>
+	))}
+</div>

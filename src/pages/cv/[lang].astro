@@ -1,0 +1,86 @@
+---
+// Source of the downloadable CV. `npm run cv` prints this page to public/cv/*.pdf.
+import { getCollection } from 'astro:content';
+import experiences from '../../data/experience.json';
+import profile from '../../data/profile.json';
+import type { Lang } from '../../i18n/home';
+
+export function getStaticPaths() {
+	return ['es', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const lang: Lang = Astro.params.lang === 'en' ? 'en' : 'es';
+const t = {
+	es: { profile: 'Perfil', experience: 'Experiencia', projects: 'Proyectos propios', skills: 'Habilidades', languages: 'Idiomas' },
+	en: { profile: 'Profile', experience: 'Experience', projects: 'Personal projects', skills: 'Skills', languages: 'Languages' },
+}[lang];
+const me = profile[lang];
+const projects = (await getCollection('projects', ({ data }) => data.language === lang && data.featured)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>{profile.name} — CV</title>
+		<style is:inline>
+			@page { size: A4; margin: 12mm 17mm; }
+			* { box-sizing: border-box; }
+			body { max-width: 176mm; margin: 0 auto; color: #23232f; font: 400 9.4pt/1.38 'Liberation Sans', Arial, sans-serif; }
+			a { color: inherit; text-decoration: none; }
+			h1, h2, h3, p, ul { margin: 0; }
+			h1 { font-size: 23pt; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+			.title { margin-top: 1mm; color: #7440b5; font-size: 12pt; font-weight: 700; }
+			.contact { margin-top: 2.5mm; color: #4a4a5c; }
+			h2 { margin: 4.2mm 0 1.8mm; padding-bottom: 1mm; border-bottom: .3mm solid #c9c5d6; color: #7440b5; font-size: 10.5pt; font-weight: 700; }
+			article { break-inside: avoid; }
+			article + article { margin-top: 2.4mm; }
+			.row { display: flex; justify-content: space-between; gap: 6mm; }
+			h3 { font-size: 10pt; font-weight: 700; }
+			.meta { flex: none; color: #5a5a6c; }
+			ul { padding-left: 4.5mm; }
+			li { padding-left: .5mm; }
+			li::marker { color: #7440b5; }
+			.stack { color: #5a5a6c; font-size: 8.8pt; }
+			b { font-weight: 700; }
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>{profile.name}</h1>
+			<p class="title">{profile.role}</p>
+			<p class="contact">{me.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.website}>{bare(profile.website)}</a><br /><a href={profile.linkedin}>{bare(profile.linkedin)}</a> · <a href={profile.github}>{bare(profile.github)}</a></p>
+		</header>
+
+		<h2>{t.profile}</h2>
+		<p>{me.summary}</p>
+
+		<h2>{t.experience}</h2>
+		{experiences.map((job) => (
+			<article>
+				<div class="row"><h3>{job[lang].role} — {job.company}, {job[lang].location}</h3><p class="meta">{job[lang].period}</p></div>
+				<ul>{job[lang].items.map((item) => <li>{item}</li>)}</ul>
+			</article>
+		))}
+
+		<h2>{t.projects}</h2>
+		{projects.map(({ data }) => (
+			<article>
+				<div class="row"><h3>{data.title}</h3><p class="meta"><a href={`${profile.website}/projects/${lang}/${data.path}/`}>{bare(profile.website)}/projects/{lang}/{data.path}</a></p></div>
+				<p>{data.summary}</p>
+				<p class="stack">{data.stack.join(', ')}</p>
+			</article>
+		))}
+
+		<h2>{t.skills}</h2>
+		{profile.skills.map((group) => <p><b>{group[lang]}:</b> {group.items.join(', ')}</p>)}
+
+		<h2>{t.languages}</h2>
+		<p>{me.languages.map(([name, level]) => `${name} (${level.toLowerCase()})`).join(', ')}</p>
+	</body>
+</html>

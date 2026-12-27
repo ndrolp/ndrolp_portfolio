@@ -6,10 +6,10 @@
 			"role": "Desarrollador Full Stack",
 			"location": "Ourense, España",
 			"items": [
-				"Desarrollo e implementación de APIs REST con Django, Python y MySQL.",
-				"Desarrollo y mantenimiento de aplicaciones web con React y JavaScript.",
-				"Creación de una aplicación Android offline con Kotlin y SQLite.",
-				"Gestión y despliegue de contenedores Docker, además de paquetes para bases de datos PL/SQL."
+				"Desarrollo APIs REST con Django, Python y MySQL.",
+				"Desarrollo y mantengo aplicaciones web con React y JavaScript.",
+				"Desarrollé una aplicación Android offline-first con Kotlin y SQLite.",
+				"Gestiono y despliego contenedores Docker y desarrollo paquetes PL/SQL."
 			]
 		},
 		"en": {
@@ -17,35 +17,35 @@
 			"role": "Full Stack Developer",
 			"location": "Ourense, Spain",
 			"items": [
-				"Built and implemented REST APIs with Django, Python, and MySQL.",
-				"Built and maintained web applications with React and JavaScript.",
-				"Created an offline Android application with Kotlin and SQLite.",
-				"Managed and deployed Docker containers, as well as PL/SQL database packages."
+				"Build REST APIs with Django, Python, and MySQL.",
+				"Build and maintain web applications with React and JavaScript.",
+				"Built an offline-first Android application with Kotlin and SQLite.",
+				"Manage and deploy Docker containers, and develop PL/SQL packages."
 			]
 		}
 	},
 	{
-		"company": "Comercio MERCAZONA",
+		"company": "MERCAZONA",
 		"es": {
 			"period": "Marzo 2020 — Agosto 2022",
-			"role": "Desarrollador Full Stack",
+			"role": "Desarrollador Full Stack, e-commerce",
 			"location": "Las Tunas, Cuba",
 			"items": [
-				"Implementación de APIs REST con Node.js, TypeScript, Express y MongoDB.",
-				"Documentación de APIs con Swagger y desarrollo de sistemas de notificaciones con WebSocket y Telegram.",
-				"Desarrollo de aplicaciones web con React y Vue, y aplicaciones nativas Android con Kotlin.",
-				"Desarrollo de aplicaciones móviles multiplataforma con Flutter."
+				"Desarrollé APIs REST con Node.js, TypeScript, Express y MongoDB, documentadas con Swagger.",
+				"Creé un sistema de notificaciones con WebSocket y Telegram.",
+				"Desarrollé aplicaciones web con React y Vue.",
+				"Desarrollé aplicaciones Android nativas con Kotlin y multiplataforma con Flutter."
 			]
 		},
 		"en": {
 			"period": "March 2020 — August 2022",
-			"role": "Full Stack Developer",
+			"role": "Full Stack Developer, e-commerce",
 			"location": "Las Tunas, Cuba",
 			"items": [
-				"Implemented REST APIs with Node.js, TypeScript, Express, and MongoDB.",
-				"Documented APIs with Swagger and developed notification systems using WebSocket and Telegram.",
-				"Built web applications with React and Vue, plus native Android applications with Kotlin.",
-				"Built cross-platform mobile applications with Flutter."
+				"Built REST APIs with Node.js, TypeScript, Express, and MongoDB, documented with Swagger.",
+				"Created a notification system using WebSocket and Telegram.",
+				"Built web applications with React and Vue.",
+				"Built native Android apps with Kotlin and cross-platform apps with Flutter."
 			]
 		}
 	},
@@ -56,9 +56,9 @@
 			"role": "Desarrollador Full Stack",
 			"location": "Las Tunas, Cuba",
 			"items": [
-				"Desarrollo de APIs REST con Node.js, TypeScript, Express y PostgreSQL.",
-				"Gestión de transmisión de datos mediante una aplicación XML-RPC.",
-				"Desarrollo de aplicaciones Android nativas con Kotlin y aplicaciones web con React."
+				"Desarrollé APIs REST con Node.js, TypeScript, Express y PostgreSQL.",
+				"Gestioné la transmisión de datos mediante una API XML-RPC.",
+				"Desarrollé aplicaciones Android nativas con Kotlin y aplicaciones web con React."
 			]
 		},
 		"en": {
@@ -67,8 +67,8 @@
 			"location": "Las Tunas, Cuba",
 			"items": [
 				"Built REST APIs with Node.js, TypeScript, Express, and PostgreSQL.",
-				"Managed data transfers through an XML-RPC application.",
-				"Built native Android applications with Kotlin and web applications with React."
+				"Managed data transfers through an XML-RPC API.",
+				"Built native Android apps with Kotlin and web applications with React."
 			]
 		}
 	}

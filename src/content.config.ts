@@ -10,6 +10,8 @@ const projects = defineCollection({
 		summary: z.string(),
 		date: z.string(),
 		stack: z.array(z.string()),
+		order: z.number(),
+		links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
 		featured: z.boolean().default(false),
 		privacyPolicy: z.boolean().default(false),
 	}),

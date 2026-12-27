@@ -1,0 +1,25 @@
+{
+	"name": "Alejandro Lozano",
+	"role": "Full Stack Developer",
+	"email": "ndro.lozano@gmail.com",
+	"website": "https://ndrolp.tech",
+	"linkedin": "https://www.linkedin.com/in/alejandro-lozano99",
+	"github": "https://github.com/ndrolp",
+	"skills": [
+		{ "es": "Frontend", "en": "Frontend", "items": ["React", "Vue.js", "TypeScript", "JavaScript"] },
+		{ "es": "Backend", "en": "Backend", "items": ["Node.js", "Express", "Python", "Django", "FastAPI"] },
+		{ "es": "Móvil", "en": "Mobile", "items": ["Kotlin", "Flutter"] },
+		{ "es": "Datos", "en": "Data", "items": ["PostgreSQL", "MySQL", "PL/SQL", "MongoDB", "SQLite"] },
+		{ "es": "Herramientas", "en": "Tools", "items": ["Docker", "Swagger", "WebSocket"] }
+	],
+	"es": {
+		"location": "Ourense, España",
+		"summary": "Desarrollador Full Stack con experiencia desde 2020 en APIs REST, aplicaciones web y aplicaciones móviles. Trabajo de extremo a extremo: base de datos, backend, interfaz y despliegue con Docker. En mis proyectos propios diseño y construyo productos completos, desde un servicio de autenticación hasta una app Flutter.",
+		"languages": [["Español", "Nativo"], ["Inglés", "Avanzado"]]
+	},
+	"en": {
+		"location": "Ourense, Spain",
+		"summary": "Full Stack Developer working since 2020 on REST APIs, web applications, and mobile apps. I work end to end: database, backend, interface, and deployment with Docker. In my own projects I design and build complete products, from an authentication service to a Flutter app.",
+		"languages": [["Spanish", "Native"], ["English", "Advanced"]]
+	}
+}

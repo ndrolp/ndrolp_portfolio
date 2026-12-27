@@ -5,6 +5,7 @@ language: "es"
 summary: "Una aplicación local-first para reducir el consumo de tabaco paso a paso, con planes diarios, seguimiento y estadísticas."
 date: "2026"
 stack: ["Flutter", "Dart", "Drift", "Riverpod", "SQLite"]
+order: 1
 featured: true
 privacyPolicy: true
 ---
@@ -24,4 +25,5 @@ DropIt es una aplicación Flutter que funciona de forma local. Permite crear un 
 - Estadísticas de progreso, adherencia y ahorro estimado.
 - Recordatorios locales para acompañar el plan.
 - Exportación e importación de una copia de seguridad en formato JSON.
+- Interfaz en cinco idiomas: español, inglés, portugués, francés y alemán.
 - Datos almacenados únicamente en el dispositivo.
