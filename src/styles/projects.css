@@ -26,6 +26,10 @@
 .privacy-link { display: inline-block; margin-top: 2rem; color: var(--mauve); font-family: 'DM Mono', monospace; font-size: .72rem; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
 .privacy-link:hover { color: var(--lavender); }
 .policy-date { margin-top: 2.5rem !important; color: var(--overlay) !important; font-family: 'DM Mono', monospace; font-size: .68rem !important; letter-spacing: .06em; text-transform: uppercase; }
+.screenshots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; max-width: none; margin-bottom: 4rem; }
+.screenshots li { padding: 0; }
+.screenshots li::before { content: none; }
+.screenshots img { display: block; width: 100%; height: auto; border: 1px solid var(--surface-1); border-radius: 18px; }
 .markdown-content { max-width: 720px; padding-top: 3rem; border-top: 1px solid var(--surface-1); }
 .markdown-content h2 { margin: 3.5rem 0 1rem; color: var(--mauve); font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .markdown-content p, .markdown-content li { color: var(--subtext); font-size: 1rem; line-height: 1.8; }
@@ -38,6 +42,8 @@
 	.projects-heading { padding: 7rem 0 4rem; }
 	.project-card { grid-template-columns: 1fr; gap: 1rem; }
 	.project-links { justify-self: start; align-items: start; }
+	.screenshots { grid-template-columns: repeat(4, 68vw); overflow-x: auto; margin-right: -6vw; padding: 0 6vw .8rem 0; scroll-snap-type: x mandatory; }
+	.screenshots li { scroll-snap-align: start; }
 	.project-detail-header { padding: 7rem 0 3rem; }
 }
 

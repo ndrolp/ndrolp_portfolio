@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { homePath } from '../../../i18n/home';
@@ -15,8 +16,8 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const lang = project.data.language;
 const copy = lang === 'es'
-	? { allProjects: 'Todos los proyectos', label: 'Proyecto', privacy: 'Política de privacidad' }
-	: { allProjects: 'All projects', label: 'Project', privacy: 'Privacy policy' };
+	? { allProjects: 'Todos los proyectos', label: 'Proyecto', privacy: 'Política de privacidad', screenshots: 'Capturas de pantalla' }
+	: { allProjects: 'All projects', label: 'Project', privacy: 'Privacy policy', screenshots: 'Screenshots' };
 ---
 
 <Base lang={lang} title={`${project.data.title} — Alejandro Lozano`} description={project.data.summary} alternates={{ es: `/projects/es/${project.data.path}/`, en: `/projects/en/${project.data.path}/` }}>
@@ -41,6 +42,13 @@ const copy = lang === 'es'
 					{project.data.privacyPolicy && <a class="privacy-link" href={`/privacy/${project.data.path}/${lang}/`}>{copy.privacy} →</a>}
 				</div>
 			</header>
+			{project.data.screenshots.length > 0 && (
+				<ul class="screenshots" aria-label={copy.screenshots}>
+					{project.data.screenshots.map((shot) => (
+						<li><Image src={shot.src} alt={shot.alt} width={360} densities={[1, 2]} /></li>
+					))}
+				</ul>
+			)}
 			<div class="markdown-content"><Content /></div>
 		</article>
 	</main>
