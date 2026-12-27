@@ -6,7 +6,7 @@
 			"role": "Desarrollador Full Stack",
 			"location": "Ourense, España",
 			"items": [
-				"Creé un sistema de temas modular que permite personalizar la interfaz para cada cliente.",
+				"Diseñé y desarrollé en solitario un sistema de temas modular en React que permite personalizar la interfaz de cada cliente sin crear una rama de código para cada uno.",
 				"Desarrollo APIs REST con Django, Python y MySQL.",
 				"Desarrollo y mantengo aplicaciones web con React y JavaScript.",
 				"Desarrollé una aplicación Android offline-first con Kotlin y SQLite.",
@@ -18,7 +18,7 @@
 			"role": "Full Stack Developer",
 			"location": "Ourense, Spain",
 			"items": [
-				"Created a modular theme system that allows the interface to be customized for each client.",
+				"Independently designed and built a modular React theme system that customizes the interface for each client without creating a separate code branch for each one.",
 				"Build REST APIs with Django, Python, and MySQL.",
 				"Build and maintain web applications with React and JavaScript.",
 				"Built an offline-first Android application with Kotlin and SQLite.",
